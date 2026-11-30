@@ -5440,3 +5440,161 @@ html.is-embedded .news-timeline { padding-bottom: clamp(2rem, 5vw, 3rem); }
   font-size: 0.92rem;
   color: var(--on-surface-variant);
 }
+
+/* =====================================================================
+   "Get JustFlip on your iPhone" dialog (js/main.js): opens from any
+   App Store link on a Mac or PC, with a QR code and the official badge
+   ===================================================================== */
+
+html.getapp-open { overflow: hidden; }
+
+.getapp {
+  width: min(780px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid rgba(255,205,87,0.18);
+  border-radius: var(--radius-lg);
+  background: var(--surface-low);
+  color: var(--on-surface);
+  box-shadow: 0 40px 120px -30px rgba(0,0,0,0.8);
+  overflow: auto;
+}
+.getapp::backdrop {
+  background: rgba(14,13,13,0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.getapp[open] { animation: getapp-in 360ms var(--ease); }
+.getapp[open]::backdrop { animation: getapp-fade 360ms var(--ease); }
+@keyframes getapp-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes getapp-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .getapp[open], .getapp[open]::backdrop { animation: none; }
+}
+
+.getapp__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.getapp__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-high);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background 240ms var(--ease);
+}
+.getapp__close:hover { background: var(--surface-bright); }
+.getapp__close:focus-visible,
+.getapp__badge:focus-visible {
+  outline: 2px solid var(--primary-container);
+  outline-offset: 3px;
+}
+
+.getapp__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+.getapp__title {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  padding-right: 2.5rem;
+}
+.getapp__title em {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 60%, var(--tint) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.getapp__lede {
+  margin: 0 0 1.5rem;
+  color: var(--on-surface-variant);
+  font-size: .95rem;
+}
+
+.getapp__steps {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.getapp__step {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: .85rem;
+  align-items: start;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--on-surface-variant);
+}
+.getapp__step strong {
+  display: block;
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: .1rem;
+}
+.getapp__num {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--primary-container);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.getapp__here {
+  margin: 0 0 .6rem;
+  font-size: .85rem;
+  color: var(--on-surface-variant);
+}
+.getapp__badge { display: inline-block; border-radius: 8px; }
+.getapp__badge img { height: 44px; width: auto; }
+
+.getapp__qr {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-high);
+  text-align: center;
+}
+.getapp__qrtile {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.getapp__qrtile img { width: 100%; height: auto; max-width: 220px; margin: 0 auto; }
+.getapp__qr figcaption {
+  margin-top: .9rem;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: var(--on-surface-variant);
+}
+
+@media (max-width: 640px) {
+  .getapp__inner { grid-template-columns: 1fr; }
+  .getapp__qr { width: 100%; max-width: 280px; justify-self: center; }
+}

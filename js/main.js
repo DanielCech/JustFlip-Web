@@ -633,6 +633,117 @@
   }
 
   /* ---------------------------------------------------
+   * App Store links → "Get JustFlip on your iPhone" dialog.
+   * On a Mac or PC, a plain App Store link is a dead end for someone who
+   * wants the app on their phone. So every JustFlip App Store link opens a
+   * dialog with a QR code (scan it with the iPhone camera) and the official
+   * badge (opens the listing on this computer, e.g. the Mac App Store).
+   * On iPhone, iPad and Android, in the in-app embed (?embed=1), and on
+   * ⌘/Ctrl/Shift/middle clicks the link opens straight away, as before.
+   * Preview anywhere with ?getapp=1.
+   * ------------------------------------------------- */
+  (() => {
+    const APP_ID = 'id6770141421';
+    const BADGE_LANGS = ['en', 'cs', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-br'];
+    const EN = {
+      'getApp.title': 'Get JustFlip on your <em>iPhone</em>',
+      'getApp.lede': 'Also on iPad, Mac and Apple Watch, with your decks in sync over iCloud.',
+      'getApp.step1Title': 'Scan the code',
+      'getApp.step1Body': 'Point your iPhone or iPad camera at it. The App Store opens on JustFlip.',
+      'getApp.step2Title': 'Tap Get',
+      'getApp.step2Body': 'It installs like any other app.',
+      'getApp.step3Title': 'Your decks follow you',
+      'getApp.step3Body': 'On the same Apple Account, every device stays in sync over iCloud. No sign-up.',
+      'getApp.qrCaption': 'Scan with your iPhone or iPad camera to open JustFlip in the App Store.',
+      'getApp.here': 'Or open the App Store on this computer:',
+      'getApp.badge': 'Download on the App Store',
+      'getApp.close': 'Close',
+    };
+
+    const ua = navigator.userAgent || '';
+    const onMobile = /iPhone|iPad|iPod|Android/i.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS asks for the desktop site
+    if (onMobile || document.documentElement.classList.contains('is-embedded')) return;
+    if (typeof HTMLDialogElement !== 'function' || !('showModal' in HTMLDialogElement.prototype)) return;
+
+    // Asset paths relative to this script (js/main.js), so pages at any depth work, file:// too.
+    const scriptSrc = document.currentScript && document.currentScript.src;
+    const asset = (path) => (scriptSrc ? new URL('../' + path, scriptSrc).href : '/' + path);
+
+    const i18n = () => window.JustFlipI18n;
+    const locale = () => {
+      const l = (i18n() && i18n().locale()) || document.documentElement.lang || 'en';
+      return BADGE_LANGS.includes(l) ? l : 'en';
+    };
+    const t = (key) => (i18n() && i18n().t(key)) || EN[key];
+
+    let dialog = null;
+    const build = () => {
+      dialog = document.createElement('dialog');
+      dialog.className = 'getapp';
+      dialog.setAttribute('aria-labelledby', 'getapp-title');
+      const step = (n) => `
+            <li class="getapp__step">
+              <span class="getapp__num" aria-hidden="true">${n}</span>
+              <span><strong data-k="getApp.step${n}Title"></strong><span data-k="getApp.step${n}Body"></span></span>
+            </li>`;
+      dialog.innerHTML = `
+        <div class="getapp__inner">
+          <button class="getapp__close" type="button" data-k-label="getApp.close">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <div class="getapp__copy">
+            <img class="getapp__icon" src="${asset('images/Icon.png')}" alt="" width="52" height="52">
+            <h2 class="getapp__title" id="getapp-title" data-k="getApp.title"></h2>
+            <p class="getapp__lede" data-k="getApp.lede"></p>
+            <ol class="getapp__steps">${step(1)}${step(2)}${step(3)}
+            </ol>
+            <p class="getapp__here" data-k="getApp.here"></p>
+            <a class="getapp__badge" target="_blank" rel="noopener"><img alt="" height="44"></a>
+          </div>
+          <figure class="getapp__qr">
+            <div class="getapp__qrtile"><img src="${asset('images/app-store/qr.svg')}" alt="" width="180" height="180"></div>
+            <figcaption data-k="getApp.qrCaption"></figcaption>
+          </figure>
+        </div>`;
+      dialog.querySelector('.getapp__close').addEventListener('click', () => dialog.close());
+      // A click on the backdrop lands on the <dialog> itself; the card fills it.
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => document.documentElement.classList.remove('getapp-open'));
+      document.body.appendChild(dialog);
+    };
+
+    const open = (href) => {
+      if (!dialog) build();
+      // Texts are set on every open: the visitor may have switched language since.
+      dialog.querySelectorAll('[data-k]').forEach((el) => { el.innerHTML = t(el.dataset.k); });
+      dialog.querySelectorAll('[data-k-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.kLabel)); });
+      const lang = locale();
+      dialog.setAttribute('lang', lang);
+      const badge = dialog.querySelector('.getapp__badge');
+      badge.href = href;
+      const img = badge.querySelector('img');
+      img.src = asset(`images/app-store/badge-${lang}.svg`);
+      img.alt = t('getApp.badge');
+      document.documentElement.classList.add('getapp-open');
+      dialog.showModal();
+      dialog.querySelector('.getapp__close').focus();
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest && e.target.closest('a[href*="apps.apple.com/"]');
+      if (!link || !link.href.includes(APP_ID) || link.closest('.getapp')) return;
+      e.preventDefault();
+      open(link.href);
+    });
+
+    let preview = false;
+    try { preview = new URLSearchParams(location.search).get('getapp') === '1'; } catch (_) { /* ignore */ }
+    if (preview) open(`https://apps.apple.com/app/${APP_ID}?ct=web-preview`);
+  })();
+
+  /* ---------------------------------------------------
    * Generic "copy this command/snippet" buttons.
    * Any [data-copy-text="…"] button copies its value to
    * the clipboard and briefly swaps its label to confirm.

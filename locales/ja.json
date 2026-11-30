@@ -736,5 +736,17 @@
   "bf.title": "JustFlip Pro が<em>約半額</em>",
   "bf.body": "日本では、買い切りプラン <s>¥4,000</s> → <strong>¥2,000</strong>（一度の購入でずっと使えます）。新規のサブスクリプションも約半額：年額プランの最初の1年 <s>¥3,000</s> → <strong>¥1,500</strong>、または月額プランの最初の3か月 <s>¥600</s> → <strong>月¥300</strong>。",
   "bf.note": "コード不要：アプリ内で自動的にセール価格になります。",
-  "bf.cta": "App StoreでJustFlipを入手"
+  "bf.cta": "App StoreでJustFlipを入手",
+  "getApp.title": "JustFlip を <em>iPhone</em> に",
+  "getApp.lede": "iPad、Mac、Apple Watch にも対応。デッキは iCloud で同期されます。",
+  "getApp.step1Title": "コードをスキャン",
+  "getApp.step1Body": "iPhone または iPad のカメラを向けると、App Store の JustFlip のページが開きます。",
+  "getApp.step2Title": "「入手」をタップ",
+  "getApp.step2Body": "ほかの App と同じようにインストールできます。",
+  "getApp.step3Title": "デッキはどのデバイスでも",
+  "getApp.step3Body": "同じ Apple アカウントなら、すべてのデバイスが iCloud で同期されます。登録は不要です。",
+  "getApp.qrCaption": "iPhone または iPad のカメラでスキャンすると、App Store で JustFlip が開きます。",
+  "getApp.here": "このコンピュータで App Store を開く：",
+  "getApp.badge": "App Store からダウンロード",
+  "getApp.close": "閉じる"
 }

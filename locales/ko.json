@@ -736,5 +736,17 @@
   "bf.title": "JustFlip Pro <em>약 반값</em>",
   "bf.body": "한국: 평생 소장 <s>₩44,000</s> → <strong>₩22,000</strong>, 한 번 결제로 계속 사용. 새 구독도 약 반값: 연간 구독 첫 1년 <s>₩33,000</s> → <strong>₩17,000</strong>, 또는 월간 구독 첫 3개월 <s>₩6,600</s> → <strong>월 ₩3,300</strong>.",
   "bf.note": "코드 필요 없음: 앱에서 할인 가격이 자동으로 적용됩니다.",
-  "bf.cta": "App Store에서 JustFlip 받기"
+  "bf.cta": "App Store에서 JustFlip 받기",
+  "getApp.title": "<em>iPhone</em>에서 JustFlip 받기",
+  "getApp.lede": "iPad, Mac, Apple Watch에서도 사용할 수 있으며 덱은 iCloud로 동기화됩니다.",
+  "getApp.step1Title": "코드 스캔",
+  "getApp.step1Body": "iPhone 또는 iPad 카메라를 코드에 비추면 App Store의 JustFlip 페이지가 열립니다.",
+  "getApp.step2Title": "받기 탭",
+  "getApp.step2Body": "다른 앱처럼 설치됩니다.",
+  "getApp.step3Title": "덱이 어디서나 함께",
+  "getApp.step3Body": "같은 Apple 계정이라면 모든 기기가 iCloud로 동기화됩니다. 가입은 필요 없습니다.",
+  "getApp.qrCaption": "iPhone 또는 iPad 카메라로 스캔하면 App Store에서 JustFlip이 열립니다.",
+  "getApp.here": "또는 이 컴퓨터에서 App Store 열기:",
+  "getApp.badge": "App Store에서 다운로드",
+  "getApp.close": "닫기"
 }
