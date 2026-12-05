@@ -633,36 +633,36 @@
   }
 
   /* ---------------------------------------------------
-   * App Store links → "Get JustFlip on your iPhone" dialog.
+   * App Store links → "JustFlip for iPhone and Mac" dialog.
    * On a Mac or PC, a plain App Store link is a dead end for someone who
-   * wants the app on their phone. So every JustFlip App Store link opens a
-   * dialog with a QR code (scan it with the iPhone camera) and the official
-   * badge (opens the listing on this computer, e.g. the Mac App Store).
+   * wants the app on their phone, and hides that there is a Mac app too.
+   * So every JustFlip App Store link opens a dialog with two equal cards:
+   * iPhone (a QR code to scan with the camera) and Mac (the official
+   * "Download on the Mac App Store" badge, linking the same listing).
    * On iPhone, iPad and Android, in the in-app embed (?embed=1), and on
    * ⌘/Ctrl/Shift/middle clicks the link opens straight away, as before.
    * Preview anywhere with ?getapp=1.
    * ------------------------------------------------- */
   (() => {
     const APP_ID = 'id6770141421';
-    const BADGE_LANGS = ['en', 'cs', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-br'];
+    const LANGS = ['en', 'cs', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-br'];
     const EN = {
-      'getApp.title': 'Get JustFlip on your <em>iPhone</em>',
-      'getApp.lede': 'Also on iPad, Mac and Apple Watch, with your decks in sync over iCloud.',
-      'getApp.step1Title': 'Scan the code',
-      'getApp.step1Body': 'Point your iPhone or iPad camera at it. The App Store opens on JustFlip.',
-      'getApp.step2Title': 'Tap Get',
-      'getApp.step2Body': 'It installs like any other app.',
-      'getApp.step3Title': 'Your decks follow you',
-      'getApp.step3Body': 'On the same Apple Account, every device stays in sync over iCloud. No sign-up.',
-      'getApp.qrCaption': 'Scan with your iPhone or iPad camera to open JustFlip in the App Store.',
-      'getApp.here': 'Or open the App Store on this computer:',
-      'getApp.badge': 'Download on the App Store',
+      'getApp.title': 'JustFlip for <em>iPhone</em> and <em>Mac</em>',
+      'getApp.lede': 'A native app on both, with your decks in sync over iCloud. No sign-up.',
+      'getApp.iphone': 'iPhone',
+      'getApp.iphoneBody': 'Scan with your iPhone camera to open JustFlip in the App Store.',
+      'getApp.mac': 'Mac',
+      'getApp.macBody': 'Get it from the Mac App Store and study at your desk.',
+      'getApp.macShot': 'JustFlip on the Mac with today’s review',
+      'getApp.macBadge': 'Download on the Mac App Store',
       'getApp.close': 'Close',
     };
+    const ICON_PHONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    const ICON_MAC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 18.5h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
     const ua = navigator.userAgent || '';
     const onMobile = /iPhone|iPad|iPod|Android/i.test(ua)
-      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS asks for the desktop site
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0); // iPadOS asks for the desktop site; Macs report 0
     if (onMobile || document.documentElement.classList.contains('is-embedded')) return;
     if (typeof HTMLDialogElement !== 'function' || !('showModal' in HTMLDialogElement.prototype)) return;
 
@@ -673,7 +673,7 @@
     const i18n = () => window.JustFlipI18n;
     const locale = () => {
       const l = (i18n() && i18n().locale()) || document.documentElement.lang || 'en';
-      return BADGE_LANGS.includes(l) ? l : 'en';
+      return LANGS.includes(l) ? l : 'en';
     };
     const t = (key) => (i18n() && i18n().t(key)) || EN[key];
 
@@ -682,29 +682,29 @@
       dialog = document.createElement('dialog');
       dialog.className = 'getapp';
       dialog.setAttribute('aria-labelledby', 'getapp-title');
-      const step = (n) => `
-            <li class="getapp__step">
-              <span class="getapp__num" aria-hidden="true">${n}</span>
-              <span><strong data-k="getApp.step${n}Title"></strong><span data-k="getApp.step${n}Body"></span></span>
-            </li>`;
       dialog.innerHTML = `
         <div class="getapp__inner">
           <button class="getapp__close" type="button" data-k-label="getApp.close">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <div class="getapp__copy">
+          <header class="getapp__head">
             <img class="getapp__icon" src="${asset('images/Icon.png')}" alt="" width="52" height="52">
             <h2 class="getapp__title" id="getapp-title" data-k="getApp.title"></h2>
             <p class="getapp__lede" data-k="getApp.lede"></p>
-            <ol class="getapp__steps">${step(1)}${step(2)}${step(3)}
-            </ol>
-            <p class="getapp__here" data-k="getApp.here"></p>
-            <a class="getapp__badge" target="_blank" rel="noopener"><img alt="" height="44"></a>
+          </header>
+          <div class="getapp__cards">
+            <section class="getapp__card getapp__card--iphone">
+              <h3 class="getapp__platform">${ICON_PHONE}<span data-k="getApp.iphone"></span></h3>
+              <div class="getapp__qrtile"><img src="${asset('images/app-store/qr.svg')}" alt="" width="180" height="180"></div>
+              <p class="getapp__cardbody" data-k="getApp.iphoneBody"></p>
+            </section>
+            <section class="getapp__card getapp__card--mac">
+              <h3 class="getapp__platform">${ICON_MAC}<span data-k="getApp.mac"></span></h3>
+              <img class="getapp__shot" alt="" width="960" height="600">
+              <p class="getapp__cardbody" data-k="getApp.macBody"></p>
+              <a class="getapp__badge" target="_blank" rel="noopener"><img alt="" height="44"></a>
+            </section>
           </div>
-          <figure class="getapp__qr">
-            <div class="getapp__qrtile"><img src="${asset('images/app-store/qr.svg')}" alt="" width="180" height="180"></div>
-            <figcaption data-k="getApp.qrCaption"></figcaption>
-          </figure>
         </div>`;
       dialog.querySelector('.getapp__close').addEventListener('click', () => dialog.close());
       // A click on the backdrop lands on the <dialog> itself; the card fills it.
@@ -720,11 +720,14 @@
       dialog.querySelectorAll('[data-k-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.kLabel)); });
       const lang = locale();
       dialog.setAttribute('lang', lang);
+      const shot = dialog.querySelector('.getapp__shot');
+      shot.src = asset(`images/app-store/mac-${lang}.jpg`);
+      shot.alt = t('getApp.macShot');
       const badge = dialog.querySelector('.getapp__badge');
       badge.href = href;
       const img = badge.querySelector('img');
-      img.src = asset(`images/app-store/badge-${lang}.svg`);
-      img.alt = t('getApp.badge');
+      img.src = asset(`images/app-store/mac-badge-${lang}.svg`);
+      img.alt = t('getApp.macBadge');
       document.documentElement.classList.add('getapp-open');
       dialog.showModal();
       dialog.querySelector('.getapp__close').focus();

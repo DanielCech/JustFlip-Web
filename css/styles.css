@@ -5442,14 +5442,15 @@ html.is-embedded .news-timeline { padding-bottom: clamp(2rem, 5vw, 3rem); }
 }
 
 /* =====================================================================
-   "Get JustFlip on your iPhone" dialog (js/main.js): opens from any
-   App Store link on a Mac or PC, with a QR code and the official badge
+   "JustFlip for iPhone and Mac" dialog (js/main.js): opens from any
+   App Store link on a Mac or PC. Two equal cards: iPhone (QR code)
+   and Mac (Mac App Store badge)
    ===================================================================== */
 
 html.getapp-open { overflow: hidden; }
 
 .getapp {
-  width: min(780px, calc(100% - 32px));
+  width: min(820px, calc(100% - 32px));
   max-height: calc(100% - 32px);
   padding: 0;
   border: 1px solid rgba(255,205,87,0.18);
@@ -5474,11 +5475,7 @@ html.getapp-open { overflow: hidden; }
 
 .getapp__inner {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 2.75rem);
-  align-items: center;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .getapp__close {
@@ -5503,11 +5500,12 @@ html.getapp-open { overflow: hidden; }
   outline-offset: 3px;
 }
 
+.getapp__head { text-align: center; margin: 0 auto 1.75rem; max-width: 34rem; }
 .getapp__icon {
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  margin-bottom: 1.25rem;
+  margin: 0 auto 1rem;
 }
 .getapp__title {
   margin: 0 0 .5rem;
@@ -5515,7 +5513,6 @@ html.getapp-open { overflow: hidden; }
   line-height: 1.08;
   letter-spacing: -0.02em;
   font-weight: 600;
-  padding-right: 2.5rem;
 }
 .getapp__title em {
   font-style: italic;
@@ -5526,75 +5523,64 @@ html.getapp-open { overflow: hidden; }
   color: transparent;
 }
 .getapp__lede {
-  margin: 0 0 1.5rem;
+  margin: 0;
   color: var(--on-surface-variant);
   font-size: .95rem;
 }
 
-.getapp__steps {
-  list-style: none;
-  margin: 0 0 1.75rem;
-  padding: 0;
+.getapp__cards {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
-.getapp__step {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
-  gap: .85rem;
-  align-items: start;
-  font-size: .9rem;
-  line-height: 1.45;
-  color: var(--on-surface-variant);
-}
-.getapp__step strong {
-  display: block;
-  color: var(--on-surface);
-  font-weight: 600;
-  font-size: 1rem;
-  margin-bottom: .1rem;
-}
-.getapp__num {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--primary-container);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: .85rem;
-}
-
-.getapp__here {
-  margin: 0 0 .6rem;
-  font-size: .85rem;
-  color: var(--on-surface-variant);
-}
-.getapp__badge { display: inline-block; border-radius: 8px; }
-.getapp__badge img { height: 44px; width: auto; }
-
-.getapp__qr {
-  margin: 0;
-  padding: 1.25rem;
+.getapp__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
   border-radius: var(--radius-lg);
   background: var(--surface-high);
   text-align: center;
 }
+.getapp__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary-container);
+}
+.getapp__cardbody {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--on-surface-variant);
+  max-width: 18rem;
+}
+
 .getapp__qrtile {
-  padding: 14px;
+  width: 100%;
+  max-width: 200px;
+  padding: 12px;
   border-radius: var(--radius-md);
   background: #fff;
 }
-.getapp__qrtile img { width: 100%; height: auto; max-width: 220px; margin: 0 auto; }
-.getapp__qr figcaption {
-  margin-top: .9rem;
-  font-size: .82rem;
-  line-height: 1.45;
-  color: var(--on-surface-variant);
+.getapp__qrtile img { width: 100%; height: auto; }
+
+/* The Mac card: screenshot, text, badge pinned to the bottom so both cards line up */
+.getapp__shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px -20px rgba(0,0,0,0.7);
 }
+.getapp__card--mac .getapp__cardbody { flex: 1; }
+.getapp__badge { display: inline-block; border-radius: 8px; }
+.getapp__badge img { height: 44px; width: auto; }
 
 @media (max-width: 640px) {
-  .getapp__inner { grid-template-columns: 1fr; }
-  .getapp__qr { width: 100%; max-width: 280px; justify-self: center; }
+  .getapp__head { padding-right: 2rem; padding-left: 2rem; }
+  .getapp__cards { grid-template-columns: 1fr; }
 }
