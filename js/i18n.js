@@ -176,9 +176,9 @@
       "trailer.fallback": "Tvůj prohlížeč nepodporuje vložené video.",
       "trailer.download": "Stáhnout ukázku",
       "trailer.caption": "JustFlip! · 61sekundové produktové video",
-      "devices.title": "Jedna knihovna.<br/><em>Tři společníci.</em>",
-      "devices.kicker": "Tvoř a spravuj na Macu. Opakuj si na iPhonu u ranní kávy. Doplňuj poznámky na iPadu na okraj. iCloud udržuje všechny karty, intervaly i série v dokonalém souladu — aniž bys o tom musel přemýšlet.",
-      "devices.stageLabel": "Obrázek · iPhone, iPad a Mac se synchronizovanými balíčky",
+      "devices.title": "Jedna knihovna.<br/><em>Čtyři společníci.</em>",
+      "devices.kicker": "Tvoř a spravuj na Macu. Opakuj si na iPhonu u ranní kávy. Doplňuj poznámky na iPadu na okraj. Ohodnoť kartu na Apple Watch mezi schůzkami. iCloud udržuje všechny karty, intervaly i série v dokonalém souladu — aniž bys o tom musel přemýšlet.",
+      "devices.stageLabel": "Obrázek · Mac, iPad, iPhone a Apple Watch se synchronizovanými balíčky",
       "devices.macos": "macOS",
       "devices.macosTitle": "Správce",
       "devices.macosDesc": "Importuj <code>.flashcard</code> archivy přetažením, spravuj oblasti zájmu, edituj karty v dedikovaném editoru.",
@@ -980,9 +980,9 @@
       "trailer.fallback": "Dein Browser unterstützt eingebettete Videos nicht.",
       "trailer.download": "Trailer herunterladen",
       "trailer.caption": "JustFlip! · 61-sekündiger Produkttrailer",
-      "devices.title": "Eine Bibliothek.<br/><em>Drei Begleiter.</em>",
-      "devices.kicker": "Erstellen und pflegen auf dem Mac. Wiederholen auf dem iPhone beim Morgenkaffee. Auf dem iPad Notizen am Rand ergänzen. iCloud hält jede Karte, jedes Intervall und jede Serie perfekt synchron.",
-      "devices.stageLabel": "Bild · iPhone, iPad und Mac mit synchronisierten Decks",
+      "devices.title": "Eine Bibliothek.<br/><em>Vier Begleiter.</em>",
+      "devices.kicker": "Erstellen und pflegen auf dem Mac. Wiederholen auf dem iPhone beim Morgenkaffee. Auf dem iPad Notizen am Rand ergänzen. Auf der Apple Watch eine Karte zwischen zwei Terminen bewerten. iCloud hält jede Karte, jedes Intervall und jede Serie perfekt synchron.",
+      "devices.stageLabel": "Bild · Mac, iPad, iPhone und Apple Watch mit synchronisierten Decks",
       "devices.macos": "macOS",
       "devices.macosTitle": "Der Kurator",
       "devices.macosDesc": "Importiere <code>.flashcard</code>-Archive per Drag-and-Drop, verwalte Themen und bearbeite Karten in einem eigenen Editor.",
@@ -1730,9 +1730,9 @@
       "trailer.fallback": "Tu navegador no admite vídeos incrustados.",
       "trailer.download": "Descargar el tráiler",
       "trailer.caption": "JustFlip! · tráiler de producto de 61 segundos",
-      "devices.title": "Una biblioteca.<br/><em>Tres compañeros.</em>",
-      "devices.kicker": "Crea y organiza en Mac. Repasa en iPhone con un café por la mañana. Añade notas en iPad al margen. iCloud mantiene cada tarjeta, intervalo y racha perfectamente sincronizados.",
-      "devices.stageLabel": "Imagen · iPhone, iPad y Mac con decks sincronizados",
+      "devices.title": "Una biblioteca.<br/><em>Cuatro compañeros.</em>",
+      "devices.kicker": "Crea y organiza en Mac. Repasa en iPhone con un café por la mañana. Añade notas en iPad al margen. Califica una tarjeta en el Apple Watch entre reuniones. iCloud mantiene cada tarjeta, intervalo y racha perfectamente sincronizados.",
+      "devices.stageLabel": "Imagen · Mac, iPad, iPhone y Apple Watch con decks sincronizados",
       "devices.macos": "macOS",
       "devices.macosTitle": "El curador",
       "devices.macosDesc": "Importa archivos <code>.flashcard</code> arrastrando y soltando, gestiona temas y edita tarjetas en un editor dedicado.",
@@ -2480,9 +2480,9 @@
       "trailer.fallback": "Votre navigateur ne prend pas en charge les vidéos intégrées.",
       "trailer.download": "Télécharger la bande-annonce",
       "trailer.caption": "JustFlip! · bande-annonce produit de 61 secondes",
-      "devices.title": "Une bibliothèque.<br/><em>Trois compagnons.</em>",
-      "devices.kicker": "Crée et organise sur Mac. Révise sur iPhone avec un café du matin. Ajoute des notes sur iPad dans les marges. iCloud garde chaque carte, intervalle et série parfaitement synchronisés.",
-      "devices.stageLabel": "Image · iPhone, iPad et Mac avec decks synchronisés",
+      "devices.title": "Une bibliothèque.<br/><em>Quatre compagnons.</em>",
+      "devices.kicker": "Crée et organise sur Mac. Révise sur iPhone avec un café du matin. Ajoute des notes sur iPad dans les marges. Note une carte sur l’Apple Watch entre deux réunions. iCloud garde chaque carte, intervalle et série parfaitement synchronisés.",
+      "devices.stageLabel": "Image · Mac, iPad, iPhone et Apple Watch avec decks synchronisés",
       "devices.macos": "macOS",
       "devices.macosTitle": "Le curateur",
       "devices.macosDesc": "Importe des archives <code>.flashcard</code> par glisser-déposer, gère les thèmes et modifie les cartes dans un éditeur dédié.",
@@ -3230,9 +3230,9 @@
       "trailer.fallback": "Il browser non supporta i video incorporati.",
       "trailer.download": "Scarica il trailer",
       "trailer.caption": "JustFlip! · trailer del prodotto di 61 secondi",
-      "devices.title": "Una libreria.<br/><em>Tre compagni.</em>",
-      "devices.kicker": "Crea e organizza su Mac. Ripassa su iPhone con il caffè del mattino. Aggiungi note su iPad ai margini. iCloud mantiene ogni carta, intervallo e streak perfettamente sincronizzati.",
-      "devices.stageLabel": "Immagine · iPhone, iPad e Mac con deck sincronizzati",
+      "devices.title": "Una libreria.<br/><em>Quattro compagni.</em>",
+      "devices.kicker": "Crea e organizza su Mac. Ripassa su iPhone con il caffè del mattino. Aggiungi note su iPad ai margini. Valuta una carta su Apple Watch tra una riunione e l’altra. iCloud mantiene ogni carta, intervallo e streak perfettamente sincronizzati.",
+      "devices.stageLabel": "Immagine · Mac, iPad, iPhone e Apple Watch con deck sincronizzati",
       "devices.macos": "macOS",
       "devices.macosTitle": "Il curatore",
       "devices.macosDesc": "Importa archivi <code>.flashcard</code> trascinando e rilasciando, gestisci gli argomenti e modifica le carte in un editor dedicato.",
@@ -3980,9 +3980,9 @@
       "trailer.fallback": "お使いのブラウザは埋め込み動画に対応していません。",
       "trailer.download": "トレーラーをダウンロード",
       "trailer.caption": "JustFlip! · 61 秒のプロダクトトレーラー",
-      "devices.title": "ひとつのライブラリ。<br/><em>三つの相棒。</em>",
-      "devices.kicker": "Mac で作成・管理。朝のコーヒーとともに iPhone で復習。iPad で余白にメモ。iCloud がすべてのカード、間隔、連続記録を完全に同期します。",
-      "devices.stageLabel": "画像 · 同期済みデッキを備えた iPhone、iPad、Mac",
+      "devices.title": "ひとつのライブラリ。<br/><em>四つの相棒。</em>",
+      "devices.kicker": "Mac で作成・管理。朝のコーヒーとともに iPhone で復習。iPad で余白にメモ。会議の合間に Apple Watch でカードを評価。iCloud がすべてのカード、間隔、連続記録を完全に同期します。",
+      "devices.stageLabel": "画像 · 同期済みデッキを備えた Mac、iPad、iPhone、Apple Watch",
       "devices.macos": "macOS",
       "devices.macosTitle": "編集者",
       "devices.macosDesc": "<code>.flashcard</code> アーカイブをドラッグ＆ドロップで取り込み、テーマを管理し、専用エディタでカードを編集します。",
@@ -4730,9 +4730,9 @@
       "trailer.fallback": "브라우저가 삽입된 동영상을 지원하지 않습니다.",
       "trailer.download": "트레일러 다운로드",
       "trailer.caption": "JustFlip! · 61초 제품 트레일러",
-      "devices.title": "하나의 라이브러리.<br/><em>세 개의 동반자.</em>",
-      "devices.kicker": "Mac에서 만들고 관리하세요. 아침 커피와 함께 iPhone에서 복습하고, iPad에서는 여백에 메모를 더하세요. iCloud가 모든 카드, 간격, 연속 기록을 완벽하게 동기화합니다.",
-      "devices.stageLabel": "이미지 · 동기화된 덱이 있는 iPhone, iPad, Mac",
+      "devices.title": "하나의 라이브러리.<br/><em>네 개의 동반자.</em>",
+      "devices.kicker": "Mac에서 만들고 관리하세요. 아침 커피와 함께 iPhone에서 복습하고, iPad에서는 여백에 메모를 더하세요. 회의 사이에는 Apple Watch에서 카드를 평가하세요. iCloud가 모든 카드, 간격, 연속 기록을 완벽하게 동기화합니다.",
+      "devices.stageLabel": "이미지 · 동기화된 덱이 있는 Mac, iPad, iPhone, Apple Watch",
       "devices.macos": "macOS",
       "devices.macosTitle": "큐레이터",
       "devices.macosDesc": "<code>.flashcard</code> 아카이브를 드래그 앤 드롭으로 가져오고, 주제를 관리하고, 전용 편집기에서 카드를 수정하세요.",
@@ -5480,9 +5480,9 @@
       "trailer.fallback": "Seu navegador não é compatível com vídeos incorporados.",
       "trailer.download": "Baixar o trailer",
       "trailer.caption": "JustFlip! · trailer do produto de 61 segundos",
-      "devices.title": "Uma biblioteca.<br/><em>Três companheiros.</em>",
-      "devices.kicker": "Crie e organize no Mac. Revise no iPhone com um café da manhã. Acrescente notas no iPad nas margens. O iCloud mantém cada carta, intervalo e sequência perfeitamente sincronizados.",
-      "devices.stageLabel": "Imagem · iPhone, iPad e Mac com decks sincronizados",
+      "devices.title": "Uma biblioteca.<br/><em>Quatro companheiros.</em>",
+      "devices.kicker": "Crie e organize no Mac. Revise no iPhone com um café da manhã. Acrescente notas no iPad nas margens. Avalie uma carta no Apple Watch entre uma reunião e outra. O iCloud mantém cada carta, intervalo e sequência perfeitamente sincronizados.",
+      "devices.stageLabel": "Imagem · Mac, iPad, iPhone e Apple Watch com decks sincronizados",
       "devices.macos": "macOS",
       "devices.macosTitle": "O curador",
       "devices.macosDesc": "Importe arquivos <code>.flashcard</code> arrastando e soltando, gerencie temas e edite cartas em um editor dedicado.",
@@ -6179,9 +6179,11 @@
   }
 
   /* ---------------------------------------------------
-   * Localized media: swap the Apple Watch <video> and any
-   * [data-image-locale] <img> to match the current locale,
-   * falling back to English when a locale has no asset.
+   * Localized media: swap the Apple Watch <video> (and its
+   * poster) and any [data-image-locale] <img> to match the
+   * current locale, falling back to English when a locale has
+   * no asset. The images come from the app repo:
+   * ios/Tools/StoreAssets `./store-assets render web`.
    * ------------------------------------------------- */
   function updateLocalizedMedia(locale) {
     const target = SUPPORTED.includes(locale) ? locale : DEFAULT;
@@ -6189,6 +6191,7 @@
     const video = document.querySelector('[data-video-locale]');
     if (video && video.dataset.videoLocale !== target) {
       video.dataset.videoLocale = target;
+      video.poster = 'images/watch-poster-' + target + '.png';
       const wasPlaying = !video.paused;
       video.src = 'images/watch-review-' + target + '.mp4';
       video.load();
