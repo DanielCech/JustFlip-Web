@@ -6180,7 +6180,7 @@
 
   /* ---------------------------------------------------
    * Localized media: swap the Apple Watch <video> (and its
-   * poster) and any [data-image-locale] <img> to match the
+   * poster), the product trailer and any [data-image-locale] <img> to match the
    * current locale, falling back to English when a locale has
    * no asset. The images come from the app repo:
    * ios/Tools/StoreAssets `./store-assets render web`.
@@ -6196,6 +6196,24 @@
       video.src = 'images/watch-review-' + target + '.mp4';
       video.load();
       if (wasPlaying) video.play().catch(() => { /* autoplay may be blocked — ignore */ });
+    }
+
+    // Product trailer: English keeps the original file names, every other
+    // locale has its own cut (images/justflip-trailer-<locale>.mp4) rendered
+    // by ios/Video tools/rescreen_composition.py + render_social.py.
+    const trailer = document.querySelector('[data-trailer-locale]');
+    if (trailer && trailer.dataset.trailerLocale !== target) {
+      trailer.dataset.trailerLocale = target;
+      const suffix = target === DEFAULT ? '' : '-' + target;
+      const src = 'images/justflip-trailer' + suffix + '.mp4';
+      const wasPlaying = !trailer.paused;
+      trailer.poster = 'images/justflip-trailer-poster' + suffix + '.jpg';
+      const source = trailer.querySelector('source');
+      if (source) source.src = src; else trailer.src = src;
+      const download = trailer.querySelector('[data-trailer-download]');
+      if (download) download.href = src;
+      trailer.load();
+      if (wasPlaying) trailer.play().catch(() => { /* autoplay may be blocked — ignore */ });
     }
 
     document.querySelectorAll('[data-image-locale]').forEach((img) => {
